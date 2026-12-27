@@ -11,6 +11,7 @@ import 'package:password_manager/src/features/entries/presentation/view/add_entr
 import 'package:password_manager/src/features/entries/presentation/view/view_switcher.dart';
 import 'package:password_manager/src/features/entries/presentation/widgets/button.dart';
 import 'package:password_manager/src/features/entries/presentation/widgets/searchbar.dart';
+import 'package:password_manager/src/features/settings/presentation/settings_screen.dart';
 
 class EntriesScreen extends ConsumerStatefulWidget {
   const EntriesScreen({super.key});
@@ -61,16 +62,15 @@ class _EntriesScreenState extends ConsumerState<EntriesScreen> {
   Widget searchbar() {
     return CustomSearchbar(
       hintText: 'Search UserNameOrEmail',
-      onChanged:(p0) {
-         if (controller.text.isEmpty) {
+      onChanged: (p0) {
+        if (controller.text.isEmpty) {
           ref.read(entryNotifierProvider.notifier).getEntries();
           return;
         }
         ref
             .read(entryNotifierProvider.notifier)
             .searchEntries(controller.text.trim());
-      
-      } ,
+      },
       onSearch: () {
         if (controller.text.isEmpty) {
           ref.read(entryNotifierProvider.notifier).getEntries();
@@ -122,21 +122,34 @@ class _EntriesScreenState extends ConsumerState<EntriesScreen> {
     );
   }
 
+  Widget settings() {
+    return IconButton(
+      onPressed: () {
+        Navigator.of(
+          context,
+        ).push(MaterialPageRoute(builder: ((context) => SettingsScreen())));
+      },
+      icon: const Icon(Icons.settings),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     ref.listen(entryNotifierProvider, (prev, next) {
       if (next.error != null || prev?.error != next.error) {
-        _errordialog(context, next.error??'');
+        _errordialog(context, next.error ?? '');
       }
     });
     return Scaffold(
       appBar: PreferredSize(
         preferredSize: Size(100, 70),
-        child:SafeArea(child:  Row(
-          mainAxisAlignment: .spaceBetween,
-          mainAxisSize: .max,
-          children: [vault(), apptitle(), add()],
-        )),
+        child: SafeArea(
+          child: Row(
+            mainAxisAlignment: .spaceBetween,
+            mainAxisSize: .max,
+            children: [vault(), apptitle(), settings(),add()],
+          ),
+        ),
       ),
       body: Center(child: Column(children: [searchbar(), EntryViewSwitcher()])),
     );

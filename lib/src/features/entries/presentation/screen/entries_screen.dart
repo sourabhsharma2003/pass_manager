@@ -11,7 +11,7 @@ import 'package:password_manager/src/features/entries/presentation/view/add_entr
 import 'package:password_manager/src/features/entries/presentation/view/view_switcher.dart';
 import 'package:password_manager/src/features/entries/presentation/widgets/button.dart';
 import 'package:password_manager/src/features/entries/presentation/widgets/searchbar.dart';
-import 'package:password_manager/src/features/settings/presentation/settings_screen.dart';
+import 'package:password_manager/src/features/settings/presentation/screen/settings_screen.dart';
 
 class EntriesScreen extends ConsumerStatefulWidget {
   const EntriesScreen({super.key});
@@ -129,8 +129,12 @@ class _EntriesScreenState extends ConsumerState<EntriesScreen> {
           context,
         ).push(MaterialPageRoute(builder: ((context) => SettingsScreen())));
       },
-      icon: const Icon(Icons.settings),
+      icon: const Icon(Icons.settings,size: 15,),
     );
+  }
+
+  Widget toprightsection(){
+    return Row(children: [settings(),add()],);
   }
 
   @override
@@ -146,8 +150,8 @@ class _EntriesScreenState extends ConsumerState<EntriesScreen> {
         child: SafeArea(
           child: Row(
             mainAxisAlignment: .spaceBetween,
-            mainAxisSize: .max,
-            children: [vault(), apptitle(), settings(),add()],
+            mainAxisSize: .min,
+            children: [vault(), apptitle(),toprightsection()],
           ),
         ),
       ),

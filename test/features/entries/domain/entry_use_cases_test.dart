@@ -46,7 +46,7 @@ void main() {
   test('SearchEntryUseCase: Test if query return searched entry', () async {
    
     await entryUseCases.addNewEntry.call(MockEntries.entry.todomain());
-    await entryUseCases.addNewEntry.call(MockEntries.entry2.todomain());
+    await entryUseCases.addNewEntry.call(MockEntries.entrywithid2.todomain());
     final result = await entryUseCases.searchEntry.call('e');
     expect(result.data!.length, 1);
     expect(result.data![0].sitename, MockEntries.entry2.sitename);

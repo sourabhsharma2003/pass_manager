@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 class SettingsTile extends StatelessWidget {
+  final Icon? icon;
   final String title;
   final VoidCallback? onTap;
   final Widget? trailing;
@@ -8,6 +9,7 @@ class SettingsTile extends StatelessWidget {
   final TextStyle? style;
   const SettingsTile({
     super.key,
+    this.icon,
     required this.title,
     this.onTap,
     this.style,
@@ -16,17 +18,28 @@ class SettingsTile extends StatelessWidget {
   });
   @override
   Widget build(BuildContext context) {
-    return Material(
-      clipBehavior: .antiAlias,
-      color: color,
-      borderRadius: const BorderRadius.all(Radius.circular(7)),
-      child: ListTile(
-
-        onTap: onTap,
-        title: Text(title,style: style,),
-        trailing: trailing,
-        contentPadding: EdgeInsets.zero,
-      ),
-    );
+    return icon != null
+        ? Material(
+            clipBehavior: .antiAlias,
+            color: color,
+            borderRadius: const BorderRadius.all(Radius.circular(7)),
+            child: ListTile(
+              leading: icon,
+              onTap: onTap,
+              title: Text(title, style: style),
+              trailing: trailing,
+              contentPadding: EdgeInsets.zero,
+            ),
+          )
+        : Material(
+            clipBehavior: .antiAlias,
+            color: color,
+            borderRadius: const BorderRadius.all(Radius.circular(7)),
+            child: ListTile(
+              onTap: onTap,
+              title: Text(title, style: style),
+              trailing: trailing,
+            ),
+          );
   }
 }

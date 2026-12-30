@@ -164,11 +164,10 @@ void main() {
       fireImmediately: true,
     );
     await notifier.createPinAndPass('test', '2255');
-   
-    
+
     await notifier.logviaPin('2255');
     sub.close();
-    
+
     expect(states[2].authScreenState, AuthScreenState.loading);
     expect(states[3].authenticated, false);
     expect(states[4].authenticated, true);
@@ -231,5 +230,15 @@ void main() {
     expect(states[0].authScreenState, AuthScreenState.loading);
 
     expect(states[1].authenticated, true);
+  });
+  test('Riverpod : logout test', () {
+    final sub = container.listen(
+      authNotifierProvider,
+      (prev, next) => states.add(next),
+    );
+    notifier.logout();
+    sub.close();
+    expect(states[0].authScreenState, AuthScreenState.pin);
+    expect(states[0].authenticated, false);
   });
 }

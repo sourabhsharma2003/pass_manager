@@ -124,6 +124,7 @@ class _EntriesScreenState extends ConsumerState<EntriesScreen> {
 
   Widget settings() {
     return IconButton(
+      key: WidgetKeys.settingbutton,
       onPressed: () {
         Navigator.of(
           context,

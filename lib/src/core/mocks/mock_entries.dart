@@ -5,7 +5,7 @@ abstract class MockEntries {
   static const entry=EntryModel(
       id: '',
       sitename: 'sstsite',
-      userNameOrEmail: 'stest@gmail.com',
+      userNameOrEmail: 'sest@gmail.com',
       entryCategory: EntryCategory.others,
       password: 'testpassword',
     );
@@ -27,7 +27,7 @@ abstract class MockEntries {
      static const entrywithid2=EntryModel(
       id: 'itemid2',
       sitename: 'entry',
-      userNameOrEmail: 'test@gmail.com',
+      userNameOrEmail: 'est@gmail.com',
       password: 'testpass',
       entryCategory: EntryCategory.others,
     );

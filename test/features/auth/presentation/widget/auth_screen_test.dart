@@ -178,6 +178,32 @@ void main() {
 
     expect(find.byKey(WidgetKeys.loginErrordialog), findsOneWidget);
   }));
+  testWidgets('Setting: Logout test', (tester) async {
+    when(() => repo.readPin()).thenAnswer((_) async => Result.success('3156'));
+
+    when(
+      () => repo.isBioAuthAvaible(),
+    ).thenAnswer((_) async => Result.failure('error'));
+
+    await tester.pumpWidget(providerscope);
+
+    await tester.pumpAndSettle();
+    expect(find.byKey(WidgetKeys.usePinView), findsOneWidget);
+    final pinfield = find.byKey(WidgetKeys.loginpinfield);
+    expect(pinfield, findsOneWidget);
+    await tester.enterText(pinfield, '3156');
+    await tester.pump();
+
+    expect(find.byKey(WidgetKeys.entryScreen), findsOneWidget);
+    final settingsbutton = find.byKey(WidgetKeys.settingbutton);
+    expect(settingsbutton, findsOneWidget);
+    await tester.tap(settingsbutton);
+    await tester.pumpAndSettle();
+    final logoutbutton = find.byKey(WidgetKeys.logoutbutton);
+    await tester.tap(logoutbutton);
+    await tester.pumpAndSettle();
+    expect(find.byKey(WidgetKeys.usePinView), findsOneWidget);
+  });
 }
 
 class MockAuthRepo extends Mock implements AuthRepo {}

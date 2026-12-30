@@ -20,11 +20,7 @@ class AuthNotifier extends Notifier<AuthState> {
     );
     final result = await useCases.veriFy();
     if (result.isFailure()) {
-      state = AuthState(
-        
-
-        authScreenState: AuthScreenState.initial,
-      );
+      state = AuthState(authScreenState: AuthScreenState.initial);
       return;
     }
     state = AuthState(authScreenState: AuthScreenState.bioauth);
@@ -37,10 +33,7 @@ class AuthNotifier extends Notifier<AuthState> {
     );
     final result = await useCases.bioAuth.call();
     if (result.isFailure()) {
-      state = state.copywith(
-       
-        authScreenState: AuthScreenState.pin,
-      );
+      state = state.copywith(authScreenState: AuthScreenState.pin);
       return;
     }
     state = state.copywith(authenticated: true);
@@ -61,7 +54,7 @@ class AuthNotifier extends Notifier<AuthState> {
       );
       return;
     }
-    
+
     state = state.copywith(authenticated: true);
   }
 
@@ -71,7 +64,7 @@ class AuthNotifier extends Notifier<AuthState> {
       authenticated: false,
       authScreenState: AuthScreenState.loading,
     );
-    
+
     final result = await useCases.checkPin.call(pin);
     if (result.isFailure()) {
       state = state.copywith(
@@ -119,8 +112,6 @@ class AuthNotifier extends Notifier<AuthState> {
   }
 
   void usepass() {
-    
-   
     state = state.copywith(authScreenState: AuthScreenState.password);
   }
 
@@ -132,6 +123,13 @@ class AuthNotifier extends Notifier<AuthState> {
     state = state.copywith(
       forgot: AppString.forgot,
       authScreenState: AuthScreenState.forgot,
+    );
+  }
+
+  void logout() {
+    state = state.copywith(
+      authScreenState: AuthScreenState.pin,
+      authenticated: false,
     );
   }
 }
